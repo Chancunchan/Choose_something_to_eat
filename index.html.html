@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choose Something to Eat 🍓</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* 🎀 ALL THE PRETTY PASTEL COLORS — no orange allowed!! */
+    :root {
+      --bg:        #FDF7FF;   /* super soft lavender white, like a cloud */
+      --card:      #FFFFFF;
+      --pink:      #FFE4EE;   /* baby pink, SO cute */
+      --rose:      #E07D98;   /* the main color!! like a strawberry */
+      --deep-rose: #C45E7A;   /* when you hover, it gets a lil darker */
+      --lavender:  #D9CEFF;   /* purple but make it soft */
+      --mint:      #C2EDE0;   /* green but make it yummy */
+      --plum:      #7A5490;   /* for important text stuff */
+      --dark:      #2E1B3E;   /* the darkest purple for big titles */
+      --text:      #3D2952;   /* for normal words */
+      --muted:     #9080A8;   /* for quiet little words */
+      --white:     #FFFFFF;
+      --star:      #FFD166;   /* yellow like the sun ⭐ */
+      --radius:    16px;
+      --shadow:    0 4px 24px rgba(100, 60, 140, .10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── NAV — the stripey thing at the top ──────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(253, 247, 255, .94);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--lavender);
+      padding: .75rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem;
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--rose); white-space: nowrap;
+      display: flex; align-items: center; gap: .4rem;
+    }
+    .nav-brand-icon {
+      /* the little spinning cake in the nav — kids love spinning things */
+      display: inline-block;
+      animation: spinSlow 8s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--plum);
+      font-size: .9rem; font-weight: 700; letter-spacing: .03em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--rose); }
+
+    /* ── HERO — the BIG beautiful top bit 🎀 ──────────── */
+    .hero {
+      /* pink to lavender gradient — like a sunset but make it pastel */
+      background: linear-gradient(135deg, #FFF0F8 0%, #F5E8FF 45%, #E8D8FF 100%);
+      text-align: center;
+      padding: 5.5rem 2rem 4.5rem;
+      position: relative; overflow: hidden;
+    }
+    /* floaty blobs in the background — very dreamy */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 55% 40% at 15% 85%, rgba(224, 125, 152, .12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 85% 15%, rgba(180, 140, 230, .15) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 35% at 50% 50%, rgba(194, 237, 224, .10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    /* little floating dots, like sprinkles!! */
+    .hero::after {
+      content: '·  ·  ·  ·  ·  ·  ·  ·  ·  ·';
+      position: absolute; top: 1.5rem; left: 0; right: 0;
+      text-align: center; font-size: 1.5rem;
+      color: var(--rose); opacity: .2; letter-spacing: .5rem;
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--lavender); color: var(--plum);
+      font-size: .75rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .38rem 1.1rem; border-radius: 50px;
+      margin-bottom: 2rem;
+    }
+
+    /* THE BIG RESTAURANT NAME — this took a lot of love 💕 */
+    .hero-name-lockup { position: relative; margin-bottom: 1.8rem; }
+    .hero-star-row {
+      color: var(--rose); letter-spacing: .5em;
+      font-size: .85rem; margin-bottom: .4rem; opacity: .55;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      line-height: 1.1;
+      position: relative;
+    }
+    /* "Choose" — small and elegant like a whisper */
+    .word-choose {
+      display: block;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-weight: 400;
+      letter-spacing: .4em;
+      text-transform: uppercase;
+      color: var(--plum);
+    }
+    /* "Something" — THE STAR of the show!! big and swoopy */
+    .word-something {
+      display: block;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      font-weight: 700;
+      font-style: italic;
+      color: var(--rose);
+      line-height: 1;
+      /* little text shadow so it pops off the page */
+      text-shadow: 3px 3px 0 rgba(224,125,152,.15);
+    }
+    /* "to Eat" — small again, like a bow on a present */
+    .word-eat {
+      display: block;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-weight: 400;
+      letter-spacing: .4em;
+      text-transform: uppercase;
+      color: var(--plum);
+    }
+
+    .hero-tagline {
+      font-size: clamp(.95rem, 2.2vw, 1.2rem);
+      color: var(--muted); font-weight: 300; font-style: italic;
+      margin-bottom: 2.2rem; letter-spacing: .02em;
+    }
+    .hero-cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* BUTTONS — they bounce when you hover, like jumping on a bed */
+    .btn {
+      display: inline-block; padding: .85rem 2.2rem;
+      border-radius: 50px; font-weight: 700; font-size: .95rem;
+      text-decoration: none; cursor: pointer; border: none;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(100,60,140,.2); }
+    .btn-primary { background: var(--rose); color: var(--white); }
+    .btn-primary:hover { background: var(--deep-rose); }
+    .btn-outline { background: transparent; color: var(--plum); border: 2.5px solid var(--plum); }
+    .btn-outline:hover { background: var(--plum); color: var(--white); }
+
+    /* floating emojis at the bottom of the hero — VERY important */
+    .hero-deco {
+      margin-top: 3rem;
+      font-size: 2.2rem; letter-spacing: .6rem; opacity: .4;
+      user-select: none;
+      /* they gently wobble!! */
+      animation: wobble 3s ease-in-out infinite alternate;
+    }
+    @keyframes wobble {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-6px); }
+    }
+
+    /* ── SECTION STUFF — the container for everything ── */
+    section { padding: 5rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      display: inline-block;
+      font-size: .75rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--rose);
+      margin-bottom: .75rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--dark); line-height: 1.2; margin-bottom: 1rem;
+    }
+    .section-sub {
+      font-size: 1.05rem; color: var(--muted); max-width: 540px;
+      margin-bottom: 3rem;
+    }
+    /* the little pink line under titles — like a underline but cuter */
+    .divider {
+      width: 60px; height: 4px;
+      background: linear-gradient(90deg, var(--rose), var(--lavender));
+      border-radius: 4px; margin: 1rem 0 2.5rem;
+    }
+
+    /* ── QUIZ — the fun question game!! 🎮 ─────────────── */
+    #quiz { background: var(--white); }
+    .quiz-card {
+      /* soft lavender card, like a notebook */
+      background: linear-gradient(145deg, #FAF5FF, #F2EBFF);
+      border: 2px solid var(--lavender);
+      border-radius: 24px;
+      padding: 2.5rem;
+      max-width: 640px;
+      box-shadow: var(--shadow);
+    }
+    /* the three little bars that show how far you are */
+    .quiz-progress { display: flex; gap: .5rem; margin-bottom: 2rem; }
+    .progress-dot {
+      flex: 1; height: 6px; border-radius: 6px;
+      background: var(--lavender);
+      transition: background .4s;
+    }
+    .progress-dot.active { background: var(--rose); }
+    .progress-dot.done   { background: var(--plum); }
+
+    /* each question slides in from the bottom — whoooosh */
+    .quiz-step { display: none; animation: fadeSlide .35s ease both; }
+    .quiz-step.visible { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .quiz-q {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--dark);
+      margin-bottom: 1.5rem; line-height: 1.3;
+    }
+    .quiz-emoji { font-size: 1.8rem; display: block; margin-bottom: .5rem; }
+    .quiz-options { display: flex; flex-wrap: wrap; gap: .75rem; }
+    /* the little pill buttons you click */
+    .quiz-option {
+      padding: .65rem 1.3rem;
+      border: 2px solid var(--lavender);
+      border-radius: 50px;
+      background: var(--white);
+      color: var(--plum);
+      font-size: .95rem; font-weight: 700;
+      cursor: pointer;
+      transition: all .2s;
+      user-select: none;
+    }
+    .quiz-option:hover, .quiz-option.selected {
+      background: var(--rose); color: var(--white);
+      border-color: var(--rose);
+      transform: scale(1.05);
+    }
+
+    /* the result screen after you answer all questions */
+    .quiz-result { display: none; animation: fadeSlide .4s ease both; }
+    .quiz-result.visible { display: block; }
+    .result-cake { text-align: center; padding: 2rem 0; }
+    .result-icon { font-size: 4.5rem; margin-bottom: 1rem; }
+    .result-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; color: var(--dark); margin-bottom: .5rem;
+    }
+    .result-desc { color: var(--muted); margin-bottom: .75rem; }
+    .result-budget {
+      display: inline-block;
+      background: var(--pink); color: var(--rose);
+      font-size: .88rem; font-weight: 700;
+      padding: .38rem 1.1rem; border-radius: 50px;
+      margin-bottom: 1.5rem; border: 1.5px solid var(--rose);
+    }
+    .quiz-restart {
+      background: none; border: 2px solid var(--lavender);
+      color: var(--plum); font-weight: 700; font-size: .9rem;
+      padding: .6rem 1.5rem; border-radius: 50px;
+      cursor: pointer; transition: all .2s;
+    }
+    .quiz-restart:hover { background: var(--lavender); }
+
+    /* ── MENU — the food cards!! this is the BEST part 🍓 ── */
+    #menu { background: var(--bg); }
+
+    /* category header like "Main Courses" */
+    .menu-cat-wrap { margin-bottom: 2rem; }
+    .menu-cat-wrap + .menu-cat-wrap { margin-top: 3.5rem; }
+    .menu-cat-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--dark);
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .menu-cat-title::after {
+      content: ''; flex: 1; height: 2px;
+      background: linear-gradient(90deg, var(--lavender), transparent);
+      border-radius: 2px;
+    }
+
+    /* the 3-column grid of food cards */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+    @media (max-width: 860px) { .menu-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .menu-grid { grid-template-columns: 1fr; } }
+
+    /* each food card — like a little polaroid photo of the food */
+    .menu-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid var(--lavender);
+      box-shadow: var(--shadow);
+      transition: transform .25s, box-shadow .25s;
+    }
+    /* when you hover, the card jumps up a little bit like it's excited */
+    .menu-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 14px 36px rgba(100, 60, 140, .16);
+    }
+
+    /* the colored top part with the big emoji picture */
+    .menu-card-visual {
+      height: 155px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      position: relative;
+    }
+    /* a little shine effect, like the food is GLOWING */
+    .menu-card-visual::after {
+      content: '';
+      position: absolute; top: 10px; right: 14px;
+      width: 28px; height: 28px;
+      background: rgba(255,255,255,.45);
+      border-radius: 50%;
+    }
+
+    .menu-card-body { padding: 1.2rem 1.25rem 1.4rem; }
+
+    /* the tiny label that says "Main Course" or "Dessert" */
+    .menu-tag {
+      display: inline-block;
+      font-size: .7rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .22rem .75rem; border-radius: 50px;
+      margin-bottom: .6rem;
+    }
+    .menu-tag.main    { background: var(--mint);  color: #2A6E58; }
+    .menu-tag.dessert { background: var(--pink);  color: #99335A; }
+
+    .menu-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--dark); margin-bottom: .4rem; line-height: 1.3;
+    }
+    .menu-card-desc {
+      font-size: .87rem; color: var(--muted); line-height: 1.55;
+      margin-bottom: .85rem;
+    }
+    .menu-card-price {
+      font-weight: 700; font-size: 1.1rem;
+      color: var(--rose);
+    }
+
+    /* ── REVIEWS — the kids said nice things!! 💬 ──────── */
+    #reviews { background: var(--white); }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .review-card {
+      /* each card has a different pastel color — like crayons */
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+    .review-card:nth-child(1) { background: linear-gradient(145deg, #FFF0F8, var(--pink)); border-color: var(--pink); }
+    .review-card:nth-child(2) { background: linear-gradient(145deg, #F5F0FF, var(--lavender)); border-color: var(--lavender); }
+    .review-card:nth-child(3) { background: linear-gradient(145deg, #EEFBF6, var(--mint)); border-color: var(--mint); }
+
+    /* the big curly quote mark — very fancy */
+    .review-quote {
+      font-size: 4.5rem; line-height: .75;
+      color: var(--rose); opacity: .22;
+      font-family: 'Playfair Display', serif;
+      position: absolute; top: 1rem; left: 1.25rem;
+    }
+    .review-text {
+      font-size: 1rem; color: var(--text);
+      font-style: italic; line-height: 1.75;
+      margin-top: 1.2rem; margin-bottom: 1rem;
+      position: relative;
+    }
+    .review-stars { color: var(--star); font-size: 1.1rem; margin-bottom: .5rem; }
+    .review-author { font-weight: 700; color: var(--plum); font-size: .9rem; }
+    .review-author span { color: var(--muted); font-weight: 400; }
+
+    /* ── CONTACT — the order form thingy 📝 ────────────── */
+    #contact { background: var(--bg); }
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 4rem; align-items: start;
+    }
+    @media (max-width: 760px) { .contact-wrap { grid-template-columns: 1fr; } }
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; color: var(--dark); margin-bottom: 1rem;
+    }
+    .contact-info p { color: var(--muted); margin-bottom: .5rem; font-size: .97rem; }
+    .contact-detail {
+      display: flex; align-items: center; gap: .75rem;
+      margin-top: 1.4rem; margin-bottom: .75rem;
+      padding: .85rem 1rem;
+      background: var(--white);
+      border: 2px solid var(--lavender);
+      border-radius: var(--radius);
+    }
+    .contact-icon { font-size: 1.4rem; }
+    .contact-detail p { margin: 0; color: var(--plum); font-weight: 700; font-size: .97rem; }
+    .contact-detail small { color: var(--muted); font-weight: 400; font-size: .83rem; }
+
+    /* the input boxes — pastel borders!! */
+    form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+    label {
+      font-size: .8rem; font-weight: 700; color: var(--plum);
+      text-transform: uppercase; letter-spacing: .07em;
+      display: block; margin-bottom: .3rem;
+    }
+    input, textarea {
+      width: 100%; padding: .78rem 1rem;
+      border: 2px solid var(--lavender);
+      border-radius: var(--radius);
+      background: var(--white);
+      color: var(--text); font-family: inherit; font-size: .97rem;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+    /* when you click the box, it gets a pretty pink glow */
+    input:focus, textarea:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 4px rgba(224, 125, 152, .14);
+    }
+    textarea { resize: vertical; min-height: 120px; }
+    .form-submit { align-self: flex-start; }
+
+    /* the happy message when you send the form */
+    .form-success {
+      display: none; text-align: center; padding: 2.5rem 1rem;
+      animation: fadeSlide .4s ease both;
+    }
+    .form-success.visible { display: block; }
+    .form-success .success-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+    .form-success h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; color: var(--dark); margin-bottom: .5rem;
+    }
+    .form-success p { color: var(--muted); }
+
+    /* ── FOOTER — the bottom bit ──────────────────────── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,.55);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: .88rem;
+    }
+    footer strong { color: var(--pink); }
+    footer p + p { margin-top: .4rem; }
+
+    /* ── PHONE SIZE — for when you look on a small screen ── */
+    @media (max-width: 760px) {
+      nav { padding: .6rem 1rem; }
+      .nav-links { gap: 1rem; }
+      section { padding: 3.5rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV — the sticky bar at the top that follows you everywhere -->
+<nav>
+  <div class="nav-brand">
+    <span class="nav-brand-icon">🍰</span>
+    Choose Something to Eat
+  </div>
+  <ul class="nav-links">
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Order</a></li>
+  </ul>
+</nav>
+
+<!-- HERO — the really pretty top section that makes people go WOW -->
+<header class="hero">
+  <div class="hero-badge">🏡 Boutique Bakery &amp; Kitchen</div>
+
+  <!-- THE BIG NAME — took forever to make this look perfect 💕 -->
+  <div class="hero-name-lockup">
+    <div class="hero-star-row">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <h1>
+      <span class="word-choose">Choose</span>
+      <span class="word-something">Something</span>
+      <span class="word-eat">to Eat</span>
+    </h1>
+    <div class="hero-star-row">✦ &nbsp; ✦ &nbsp; ✦</div>
+  </div>
+
+  <p class="hero-tagline">"Family Recipes, Tiny Taste Tester, Big Happiness"</p>
+  <div class="hero-cta-group">
+    <!-- changed from "cake" to "dishes" because we have food too!! -->
+    <a href="#quiz" class="btn btn-primary">✨ Find My Perfect Dishes</a>
+    <a href="#menu" class="btn btn-outline">See Our Menu</a>
+  </div>
+  <!-- the little emojis that bounce — very important for the vibe -->
+  <div class="hero-deco">🍓 🧇 🥩 🍫 🍌</div>
+</header>
+
+
+<!-- QUIZ — the game where you answer questions to find your perfect food!! -->
+<section id="quiz">
+  <div class="section-inner">
+    <span class="section-label">🎮 Interactive Quiz</span>
+    <h2 class="section-title">Not Sure What to Order?</h2>
+    <!-- changed "cake" to "dishes" here too -->
+    <p class="section-sub">Answer 3 quick questions and we'll find the perfect dishes for you — like magic! ✨</p>
+    <div class="divider"></div>
+
+    <div class="quiz-card">
+      <!-- three little bars — green means done, pink means NOW, grey means not yet -->
+      <div class="quiz-progress">
+        <div class="progress-dot active" id="dot-0"></div>
+        <div class="progress-dot" id="dot-1"></div>
+        <div class="progress-dot" id="dot-2"></div>
+      </div>
+
+      <!-- Question 1: What's the occasion? -->
+      <div class="quiz-step visible" id="step-0">
+        <p class="quiz-q">
+          <span class="quiz-emoji">🎊</span>
+          What's the occasion?
+        </p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-step="0" data-value="Birthday">🎂 Birthday</button>
+          <button class="quiz-option" data-step="0" data-value="Wedding">💍 Wedding</button>
+          <button class="quiz-option" data-step="0" data-value="Anniversary">💕 Anniversary</button>
+          <button class="quiz-option" data-step="0" data-value="Just Because">🌻 Just Because</button>
+        </div>
+      </div>
+
+      <!-- Question 2: What flavor? -->
+      <div class="quiz-step" id="step-1">
+        <p class="quiz-q">
+          <span class="quiz-emoji">😋</span>
+          What flavor are you dreaming of?
+        </p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-step="1" data-value="Chocolate">🍫 Chocolate</button>
+          <button class="quiz-option" data-step="1" data-value="Vanilla">🤍 Vanilla</button>
+          <button class="quiz-option" data-step="1" data-value="Red Velvet">❤️ Red Velvet</button>
+          <button class="quiz-option" data-step="1" data-value="Lemon">🍋 Lemon</button>
+          <button class="quiz-option" data-step="1" data-value="Surprise Me">🎁 Surprise Me!</button>
+        </div>
+      </div>
+
+      <!-- Question 3: Budget? (the grown-up question hehe) -->
+      <div class="quiz-step" id="step-2">
+        <p class="quiz-q">
+          <span class="quiz-emoji">💰</span>
+          What's your budget for the cake?
+        </p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-step="2" data-value="Under $50">Under $50</button>
+          <button class="quiz-option" data-step="2" data-value="$50–$100">$50–$100</button>
+          <button class="quiz-option" data-step="2" data-value="$100–$200">$100–$200</button>
+          <button class="quiz-option" data-step="2" data-value="$200+">$200+</button>
+        </div>
+      </div>
+
+      <!-- RESULT — the exciting part!! 🎉 you answered all the questions!! -->
+      <div class="quiz-result" id="quiz-result">
+        <div class="result-cake">
+          <div class="result-icon" id="result-icon"></div>
+          <h3 class="result-title" id="result-title"></h3>
+          <p class="result-desc" id="result-desc"></p>
+          <span class="result-budget" id="result-budget"></span>
+          <br/>
+          <a href="#contact" class="btn btn-primary" style="margin-top:1rem; display:inline-block;">
+            Order This Now →
+          </a>
+          <br/><br/>
+          <!-- if you change your mind, press this to start again -->
+          <button class="quiz-restart" id="quiz-restart">↺ Start Over</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- MENU — pictures of all the yummy things we make!! 🍽️ -->
+<section id="menu">
+  <div class="section-inner">
+    <span class="section-label">🍽️ Our Menu</span>
+    <h2 class="section-title">Made with Love, Every Time</h2>
+    <p class="section-sub">From hearty mains to show-stopping desserts — everything is made fresh with our secret family recipes.</p>
+    <div class="divider"></div>
+
+    <!-- MAIN COURSES — the real food before the yummy cake part -->
+    <div class="menu-cat-wrap">
+      <h3 class="menu-cat-title">🍽️ Main Courses</h3>
+      <div class="menu-grid">
+
+        <!-- card 1: mac and cheese — a classic!! -->
+        <div class="menu-card">
+          <!-- yellow background because cheese is yellow!! logic -->
+          <div class="menu-card-visual" style="background: linear-gradient(145deg, #FFF9E6, #FFEEBB);">
+            🧀
+          </div>
+          <div class="menu-card-body">
+            <span class="menu-tag main">Main Course</span>
+            <div class="menu-card-name">Mac &amp; Cheese Supreme</div>
+            <div class="menu-card-desc">Four-cheese baked macaroni bubbling under a crispy golden breadcrumb crust. The kids always win this one.</div>
+            <div class="menu-card-price">$18</div>
+          </div>
+        </div>
+
+        <!-- card 2: linh truong's steak — fancy!! -->
+        <div class="menu-card">
+          <!-- soft pink background because steak is a special occasion food -->
+          <div class="menu-card-visual" style="background: linear-gradient(145deg, #FFF0F4, #FFDCE6);">
+            🥩
+          </div>
+          <div class="menu-card-body">
+            <span class="menu-tag main">Main Course</span>
+            <div class="menu-card-name">Linh Truong's Steak</div>
+            <div class="menu-card-desc">Pan-seared sirloin with herb butter, roasted garlic mash, and seasonal greens. A family treasure recipe, finally on the menu.</div>
+            <div class="menu-card-price">$32</div>
+          </div>
+        </div>
+
+        <!-- card 3: tri minh's scramble eggs — eggs!! 🍳 -->
+        <div class="menu-card">
+          <!-- pale yellow because eggs are yellow... obviously -->
+          <div class="menu-card-visual" style="background: linear-gradient(145deg, #FFFCE8, #FFF5C0);">
+            🍳
+          </div>
+          <div class="menu-card-body">
+            <span class="menu-tag main">Main Course</span>
+            <div class="menu-card-name">Tri Minh's Scramble Eggs</div>
+            <div class="menu-card-desc">The creamiest, fluffiest scramble eggs you'll ever eat — slow-cooked with butter, chives, and a secret that we'll never tell.</div>
+            <div class="menu-card-price">$14</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CELEBRATION CAKES — the BEST part!! the desserts!! 🎂 -->
+    <div class="menu-cat-wrap">
+      <h3 class="menu-cat-title">🎂 Celebration Cakes &amp; Desserts</h3>
+      <div class="menu-grid">
+
+        <!-- card 4: banana honey oat — sounds healthy but tastes amazing -->
+        <div class="menu-card">
+          <!-- warm golden background like honey!! -->
+          <div class="menu-card-visual" style="background: linear-gradient(145deg, #FFF4E0, #FFE5B0);">
+            🍌
+          </div>
+          <div class="menu-card-body">
+            <span class="menu-tag dessert">Dessert</span>
+            <div class="menu-card-name">Banana Honey Oat Slice</div>
+            <div class="menu-card-desc">Wholesome banana cake with a honey drizzle and crunchy oat topping. Sweet, cosy, and feels like a hug from grandma.</div>
+            <div class="menu-card-price">From $38</div>
+          </div>
+        </div>
+
+        <!-- card 5: chocolate lava cake — THE VOLCANO CAKE!! -->
+        <div class="menu-card">
+          <!-- chocolate brown but make it pastel soft -->
+          <div class="menu-card-visual" style="background: linear-gradient(145deg, #F5EEF8, #EDD8F0);">
+            🍫
+          </div>
+          <div class="menu-card-body">
+            <span class="menu-tag dessert">Dessert</span>
+            <div class="menu-card-name">Chocolate Lava Cake</div>
+            <div class="menu-card-desc">Warm dark chocolate cake with a gooey molten centre that flows out like magic. Best served with vanilla ice cream. Best thing ever, actually.</div>
+            <div class="menu-card-price">From $42</div>
+          </div>
+        </div>
+
+        <!-- card 6: strawberry ice cream — PINK!! -->
+        <div class="menu-card">
+          <!-- pink!! strawberry is PINK!! very important -->
+          <div class="menu-card-visual" style="background: linear-gradient(145deg, #FFF0F5, #FFD6E7);">
+            🍓
+          </div>
+          <div class="menu-card-body">
+            <span class="menu-tag dessert">Dessert</span>
+            <div class="menu-card-name">Strawberry Ice-Cream</div>
+            <div class="menu-card-desc">House-churned strawberry ice cream made from real fresh berries. Scooped fresh, topped with more strawberries, because why not.</div>
+            <div class="menu-card-price">From $35</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- REVIEWS — real kids said these things!! (we promise) 👧🧒 -->
+<section id="reviews">
+  <div class="section-inner">
+    <span class="section-label">💬 Happy Customers</span>
+    <h2 class="section-title">Straight From Our Tiny Taste Testers</h2>
+    <p class="section-sub">Nothing makes us happier than hearing from the most honest food critics we know.</p>
+    <div class="divider"></div>
+
+    <div class="reviews-grid">
+
+      <!-- Lily's review — she is very passionate about chocolate lava cake -->
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <!-- 7 year old voice: ALL CAPS, very dramatic, no sense of proportion -->
+        <p class="review-text">
+          OMG when they brought it out the chocolate was coming OUT of the cake like a VOLCANO and I screamed a little bit. Mummy said shh. It tasted like winning at everything. I want this cake for every birthday until I am one hundred years old. PLEASE.
+        </p>
+        <div class="review-author">Lily, age 7 <span>— Chocolate Lava Cake 🌋</span></div>
+      </div>
+
+      <!-- Jake's review — very competitive about mac and cheese, very logical -->
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <!-- 7 year old voice: corrects others, counts things, makes bold claims -->
+        <p class="review-text">
+          The Mac and Cheese has FOUR kinds of cheese. I counted. My friend Tyler said his mum makes better mac and cheese but I told him he is WRONG and he needs to come here and see for himself. I was so full after I couldn't eat my vegetables but that's actually a good thing I think.
+        </p>
+        <div class="review-author">Jake, age 8 <span>— Mac &amp; Cheese Supreme 🧀</span></div>
+      </div>
+
+      <!-- Sofia's review — about the strawberry ice cream and the VERY important free scoop -->
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <!-- 7 year old voice: gets distracted, focuses on the most surprising detail -->
+        <p class="review-text">
+          The ice cream was SO PINK and had real strawberries on the top. I dropped mine on the floor and started crying a tiny bit. But then the nice lady gave me a NEW one for FREE!! That was the best part of my whole week. Five stars and also I drew a picture of a heart for them.
+        </p>
+        <div class="review-author">Sofia, age 6 <span>— Strawberry Ice-Cream 🍓</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACT — where you tell us what you want to eat!! 📬 -->
+<section id="contact">
+  <div class="section-inner">
+    <span class="section-label">📬 Get in Touch</span>
+    <h2 class="section-title">Place Your Order</h2>
+    <div class="divider"></div>
+
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <h3>We'd love to cook for you 🍓</h3>
+        <p>Fill in the form and we'll get back to you within 24 hours to confirm your order, chat about any special requests, and sort out delivery or pick-up!</p>
+        <div class="contact-detail">
+          <span class="contact-icon">📞</span>
+          <div>
+            <p>(555) 012-3456</p>
+            <small>Mon–Sat, 9am–6pm</small>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <span class="contact-icon">📧</span>
+          <div>
+            <p>hello@choosesomethingtoeat.com</p>
+            <small>We reply within 24 hours</small>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <span class="contact-icon">📍</span>
+          <div>
+            <p>123 Baker Street, Sweet Town</p>
+            <small>Pick-up or local delivery available</small>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <!-- the form!! fill in ALL the boxes!! -->
+        <form id="order-form">
+          <div class="form-row">
+            <div>
+              <label for="f-name">Your Name</label>
+              <input type="text" id="f-name" placeholder="Jane Smith" required />
+            </div>
+            <div>
+              <label for="f-email">Email Address</label>
+              <input type="email" id="f-email" placeholder="jane@example.com" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="f-phone">Phone Number</label>
+              <input type="tel" id="f-phone" placeholder="(555) 000-0000" />
+            </div>
+            <div>
+              <label for="f-date">Date Needed</label>
+              <input type="date" id="f-date" required />
+            </div>
+          </div>
+          <div>
+            <label for="f-msg">Tell Us What You'd Like</label>
+            <textarea id="f-msg" placeholder="e.g. 'A chocolate lava cake for 10 people for Saturday, plus Linh Truong's Steak for the main — pick-up please!'" required></textarea>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn btn-primary">Send My Order Request ✉️</button>
+          </div>
+        </form>
+
+        <!-- this pops up after you press send!! very exciting -->
+        <div class="form-success" id="form-success">
+          <div class="success-icon">🎉</div>
+          <h3>Order Request Received!</h3>
+          <p>Thank you! We'll be in touch within 24 hours to confirm everything. Get ready for something incredibly delicious. 🍓</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER — the very bottom, like the crust on a pie -->
+<footer>
+  <p><strong>Choose Something to Eat</strong> — Family Recipes, Tiny Taste Tester, Big Happiness</p>
+  <p>© 2024 Choose Something to Eat. All food made with love. 💕</p>
+</footer>
+
+
+<script>
+  /* ── QUIZ LOGIC ────────────────────────────────────────────────────
+     this is the brain of the quiz!! it remembers your answers
+     and picks the right cake at the end — like a fortune teller
+     but for food, which is way better than fortunes actually
+  ──────────────────────────────────────────────────────────────────── */
+  const answers = {};
+
+  /* the big chart of which cake matches which answers */
+  const recommendations = {
+    Birthday: {
+      Chocolate:     { icon: '🌋', title: 'Chocolate Lava Birthday Volcano',    desc: 'The molten chocolate centre will make everyone at the party scream (the good kind of scream!).' },
+      Vanilla:       { icon: '🎉', title: 'Rainbow Vanilla Birthday Cake',      desc: 'Fluffy vanilla with sprinkle buttercream — the birthday classic everyone secretly hopes for.' },
+      'Red Velvet':  { icon: '🎈', title: 'Red Velvet Birthday Dream',           desc: 'Stunning red layers with cream cheese frosting — guaranteed to make someone cry happy tears.' },
+      Lemon:         { icon: '🍋', title: 'Lemon Sunshine Birthday Cake',        desc: 'Bright and zesty lemon sponge — fresh, fun, and nobody expected it but everyone is obsessed.' },
+      'Surprise Me': { icon: '🎁', title: "Chef's Mystery Birthday Creation",    desc: "Our baker will surprise you with something completely unique. Very exciting. Cannot be spoiled." }
+    },
+    Wedding: {
+      Chocolate:     { icon: '💍', title: 'Elegant Chocolate Wedding Tier',    desc: 'A sophisticated tiered chocolate cake — indulgent, breathtaking, and unforgettable.' },
+      Vanilla:       { icon: '🤍', title: 'Classic White Wedding Cake',         desc: 'Timeless, elegant, and utterly delicious — the wedding cake dreams are made of.' },
+      'Red Velvet':  { icon: '🌹', title: 'Red Velvet Bridal Cake',             desc: 'Dramatic red velvet layers beneath pristine white cream cheese frosting. So romantic.' },
+      Lemon:         { icon: '🌸', title: 'Lemon Blossom Wedding Cake',         desc: 'Light and refreshing with real floral decorations — perfect for garden weddings.' },
+      'Surprise Me': { icon: '✨', title: 'Custom Bridal Creation',              desc: "Tell us your vision and our baker will design something that is 100% uniquely yours." }
+    },
+    Anniversary: {
+      Chocolate:     { icon: '💕', title: 'Decadent Chocolate Romance Cake',   desc: 'Deep, rich chocolate with hand-piped roses — a romantic gesture in cake form. Very cute.' },
+      Vanilla:       { icon: '💛', title: 'Timeless Vanilla Anniversary Cake', desc: 'Simple, elegant, and sweet — just like your love story. Awww.' },
+      'Red Velvet':  { icon: '❤️', title: 'Red Velvet Love Cake',               desc: 'Passionate red velvet with your names in gold — as special as the day you met.' },
+      Lemon:         { icon: '🍋', title: 'Lemon Zest Anniversary Cake',        desc: "Bright and uplifting — because every year together deserves a fresh celebration." },
+      'Surprise Me': { icon: '🎊', title: 'Romantic Surprise Creation',         desc: "Leave it to us — we'll craft something as beautiful as your relationship." }
+    },
+    'Just Because': {
+      Chocolate:     { icon: '🍫', title: 'Everyday Chocolate Happiness Cake', desc: "You don't need a reason to eat chocolate cake. This is the reason." },
+      Vanilla:       { icon: '☀️', title: 'Simple Vanilla Joy Cake',            desc: 'Sometimes the classics are classics for a reason. Pure, joyful, perfect vanilla.' },
+      'Red Velvet':  { icon: '🥰', title: 'Red Velvet Treat Cake',              desc: "Treat yourself (or someone you really like). No occasion needed. You deserve it." },
+      Lemon:         { icon: '🌻', title: 'Bright Lemon Pick-Me-Up',            desc: "A slice of sunshine on any ordinary day. Zesty, cheerful, and completely worth it." },
+      'Surprise Me': { icon: '🎉', title: 'Mystery Happiness Cake',             desc: "Life's better with surprises. Our baker will send you something totally wonderful." }
+    }
+  };
+
+  /* the little info blurb about how big the cake is based on budget */
+  const budgetNotes = {
+    'Under $50':   '🎂 Small cake · Serves 6–8 people · Perfect for a cosy family treat',
+    '$50–$100':    '🎂 Medium cake · Serves 10–15 people · Great for a family gathering',
+    '$100–$200':   '🎂 Large cake · Serves 20–30 people · Ideal for a proper party',
+    '$200+':       '🎂 Grand creation · Serves 40+ · Custom design included — go big!!'
+  };
+
+  /* this moves the quiz to show the right question */
+  function showStep(stepIndex) {
+    document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('visible'));
+    document.getElementById('quiz-result').classList.remove('visible');
+    const step = document.getElementById('step-' + stepIndex);
+    if (step) step.classList.add('visible');
+    document.querySelectorAll('.progress-dot').forEach((dot, i) => {
+      dot.classList.remove('active', 'done');
+      if (i < stepIndex) dot.classList.add('done');
+      else if (i === stepIndex) dot.classList.add('active');
+    });
+  }
+
+  /* this shows the result after question 3 — the exciting finale!! */
+  function showResult() {
+    const { occasion, flavor, budget } = answers;
+    const rec = recommendations[occasion]?.[flavor] || {
+      icon: '🎂', title: 'Something Wonderful',
+      desc: "Come in and we'll help you find your perfect match!"
+    };
+    const budgetNote = budgetNotes[budget] || '';
+    document.getElementById('result-icon').textContent   = rec.icon;
+    document.getElementById('result-title').textContent  = rec.title;
+    document.getElementById('result-desc').textContent   = rec.desc;
+    document.getElementById('result-budget').textContent = budgetNote;
+    document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('visible'));
+    document.querySelectorAll('.progress-dot').forEach(dot => {
+      dot.classList.remove('active'); dot.classList.add('done');
+    });
+    document.getElementById('quiz-result').classList.add('visible');
+  }
+
+  /* listen for button clicks on the quiz options */
+  document.querySelectorAll('.quiz-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const step  = parseInt(btn.dataset.step, 10);
+      const value = btn.dataset.value;
+      const keys  = ['occasion', 'flavor', 'budget'];
+      answers[keys[step]] = value;
+      /* turn the button pink when you click it */
+      btn.closest('.quiz-options').querySelectorAll('.quiz-option').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      /* small pause so you can see it turn pink before moving on — satisfying!! */
+      setTimeout(() => {
+        if (step < 2) showStep(step + 1);
+        else showResult();
+      }, 320);
+    });
+  });
+
+  /* the "start over" button resets everything */
+  document.getElementById('quiz-restart').addEventListener('click', () => {
+    Object.keys(answers).forEach(k => delete answers[k]);
+    document.querySelectorAll('.quiz-option').forEach(b => b.classList.remove('selected'));
+    showStep(0);
+  });
+
+  /* ── CONTACT FORM ──────────────────────────────────────────────────
+     when you press "Send" it hides the form and shows the happy message
+     (in real life this would send an email but for now it just celebrates)
+  ──────────────────────────────────────────────────────────────────── */
+  document.getElementById('order-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('form-success').classList.add('visible');
+  });
+</script>
+
+</body>
+</html>
